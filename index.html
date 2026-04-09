@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahil Usman — Producer & Developer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a0a0a;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: #a78bfa;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #c4b5fd;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 0;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 100;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .logo .dot {
+      color: #a78bfa;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #555;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 180px 0 100px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #a78bfa;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: #666;
+      max-width: 440px;
+      line-height: 1.7;
+    }
+
+    .hero .cta {
+      margin-top: 36px;
+      display: inline-flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #a78bfa;
+      color: #0a0a0a;
+    }
+
+    .btn-primary:hover {
+      background: #c4b5fd;
+      color: #0a0a0a;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #888;
+      border: 1px solid #222;
+    }
+
+    .btn-ghost:hover {
+      border-color: #444;
+      color: #e0e0e0;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #1a1a1a, #2a2a2a, #1a1a1a, transparent);
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #a78bfa;
+      margin-bottom: 32px;
+    }
+
+    /* About */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .about-content p {
+      color: #999;
+      font-size: 1.05rem;
+      max-width: 560px;
+    }
+
+    .about-content p strong {
+      color: #e0e0e0;
+      font-weight: 500;
+    }
+
+    .currently {
+      margin-top: 12px;
+      padding: 20px 24px;
+      border-left: 2px solid #a78bfa;
+      background: rgba(167, 139, 250, 0.03);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .currently p {
+      color: #888;
+      font-size: 0.95rem;
+    }
+
+    .currently .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a78bfa;
+      margin-bottom: 8px;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .project-card {
+      border: 1px solid #161616;
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .project-card:hover {
+      border-color: #2a2a2a;
+      background: rgba(255, 255, 255, 0.02);
+      transform: translateY(-2px);
+    }
+
+    .project-card h3 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .project-card .tags {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: #141414;
+      color: #666;
+      border: 1px solid #1a1a1a;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 0;
+      color: #333;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    /* Contact */
+    .contact-content {
+      max-width: 480px;
+    }
+
+    .contact-content p {
+      color: #666;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #888;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border: 1px solid #1a1a1a;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: #a78bfa;
+      color: #a78bfa;
+    }
+
+    .contact-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid #111;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      color: #2a2a2a;
+      font-size: 0.85rem;
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    footer .footer-links a {
+      color: #2a2a2a;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    footer .footer-links a:hover {
+      color: #666;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero {
+        padding: 140px 0 60px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .hero .cta {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .btn {
+        text-align: center;
+      }
+
+      footer .container {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .contact-links {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <span class="logo">SU<span class="dot">.</span></span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="label fade-in">Producer & Developer</span>
+      <h1 class="fade-in">Sahil Usman</h1>
+      <p class="subtitle fade-in">I build on the web and make beats. Currently exploring where music, math, and AI collide.</p>
+      <div class="cta fade-in">
+        <a href="#projects" class="btn btn-primary">View Work</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-title fade-in">About</div>
+      <div class="about-content">
+        <p class="fade-in"><strong>Self-taught developer and music producer</strong> who builds things from scratch. I work with web technologies and produce beats in FL Studio — always looking for the connection between creative and technical.</p>
+        <p class="fade-in">I don't just learn concepts — I ship projects. If it doesn't run, it doesn't count.</p>
+        <div class="currently fade-in">
+          <div class="label">Currently</div>
+          <p>Learning the math behind AI — algebra through linear algebra — to understand transformers at the deepest level.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-title fade-in">Projects</div>
+      <div class="projects-grid">
+        <div class="project-card fade-in">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3>Transformer from Scratch</h3>
+            <span class="tag" style="background:rgba(167,139,250,0.1);color:#a78bfa;border-color:rgba(167,139,250,0.2);">Coming June 2026</span>
+          </div>
+          <p>Building a transformer model from the ground up — no libraries, just math. Learning the full pipeline from linear algebra to attention mechanisms to make AI less of a black box.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Linear Algebra</span>
+            <span class="tag">Neural Networks</span>
+            <span class="tag">AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title fade-in">Contact</div>
+      <div class="contact-content">
+        <p class="fade-in">Got a project, idea, or just want to connect — reach out.</p>
+        <div class="contact-links fade-in">
+          <a href="mailto:beatsbyhil@gmail.com" class="contact-link">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Email
+          </a>
+          <a href="https://github.com/CODESBYHIL" target="_blank" class="contact-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://x.com/tunedev_" target="_blank" class="contact-link">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Sahil Usman</p>
+      <div class="footer-links">
+        <a href="https://github.com/CODESBYHIL" target="_blank">GitHub</a>
+        <a href="https://x.com/tunedev_" target="_blank">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
